@@ -15,6 +15,7 @@ invariant + empirical cross-check of the implementation).
 | module | invariant | status |
 |---|---|---|
 | `src/covering.rs` | **G-UNSAT covering soundness** — a verified covering of cells, each falsifying a tagged atom, that together cover the whole space ⟹ the conjunction is UNSAT. The claim CDCAC's `Unsat` rests on, *independent of projection correctness* (so the runtime G-UNSAT gate only re-checks the hypotheses). | ✅ `2 verified, 0 errors` |
+| `src/gates.rs` | **G-SAT model soundness** — a checked model (every atom holds at the witness) ⟹ satisfiable; plus the `no-model ⟹ unsat` bridge. The two gates partition the verdict space soundly. | ✅ `3 verified, 0 errors` |
 
 ```sh
 just verify          # all modules

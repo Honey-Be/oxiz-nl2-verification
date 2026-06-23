@@ -7,6 +7,7 @@
 # verify every proof module
 verify:
     verus src/covering.rs
+    verus src/gates.rs
 
 # verify one module: `just one covering`
 one MOD:
