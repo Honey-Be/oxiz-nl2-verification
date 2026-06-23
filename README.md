@@ -1,0 +1,34 @@
+# oxiz-nl2-verification
+
+Upstream-**Verus** soundness proofs for [`oxiz-nl2`](../oxiz-nl2), the clean-room
+nonlinear-arithmetic solver.
+
+From **M4 onward**, every milestone follows **[선검증 → 구현 → 후검증]**: the
+load-bearing soundness invariants are stated and discharged in Verus here
+*before* the corresponding algorithm is implemented in `oxiz-nl2`, and
+re-verified *after*. This is the same discipline used for the OxiZ SAT-core
+redesign, and it sits *alongside* the z3-differential (formal proof of the
+invariant + empirical cross-check of the implementation).
+
+## Proven
+
+| module | invariant | status |
+|---|---|---|
+| `src/covering.rs` | **G-UNSAT covering soundness** — a verified covering of cells, each falsifying a tagged atom, that together cover the whole space ⟹ the conjunction is UNSAT. The claim CDCAC's `Unsat` rests on, *independent of projection correctness* (so the runtime G-UNSAT gate only re-checks the hypotheses). | ✅ `2 verified, 0 errors` |
+
+```sh
+just verify          # all modules
+just one covering    # a single module
+```
+
+Verus 0.2026.06.07 (`/usr/bin/verus`).
+
+## Why abstract points / spec-predicate atoms?
+
+The covering lemma is stated over *uninterpreted* points and atoms-as-predicates.
+That is deliberate: it proves the **bookkeeping** ("certified-unsat cells
+covering the space ⟹ unsat") with **no dependency on how the McCallum/CDCAC
+projection computes the cells**. The projection's delineability is *not* proven
+here — it is runtime-guarded by the G-UNSAT re-check (sample each cell, confirm
+the union). So a projection bug can only ever downgrade to `Unknown`, never to a
+false `Unsat`.
