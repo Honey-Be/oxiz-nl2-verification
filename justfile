@@ -8,6 +8,7 @@
 verify:
     verus src/covering.rs
     verus src/gates.rs
+    verus src/cdcac.rs
 
 # verify one module: `just one covering`
 one MOD:
