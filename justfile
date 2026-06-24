@@ -10,6 +10,7 @@ verify:
     verus src/gates.rs
     verus src/cdcac.rs
     verus src/cdcac_covering.rs
+    verus src/answer_set_gate.rs
     verus src/nia.rs
 
 # verify one module: `just one covering`
